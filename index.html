@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خطة تمرين هاني | Workout Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080d1a;
+        --bg-soft: #121933;
+        --card: rgba(18, 25, 51, 0.88);
+        --text: #edf2ff;
+        --muted: #b8c4e6;
+        --primary: #6f8fff;
+        --secondary: #29e5b3;
+        --danger: #ff6f8a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Cairo", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 50% -10%, #1f2b58 0%, var(--bg) 45%, #060912 100%);
+      }
+
+      .container {
+        width: min(1140px, 92%);
+        margin-inline: auto;
+      }
+
+      .hero {
+        min-height: 56vh;
+        display: grid;
+        align-items: center;
+        position: relative;
+        background: linear-gradient(to bottom, rgba(5, 8, 16, 0.24), rgba(5, 8, 16, 0.86)),
+          url("https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1600&q=80")
+            center / cover no-repeat;
+      }
+
+      .hero-content {
+        padding: 2.2rem 0;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(41, 229, 179, 0.16);
+        border: 1px solid rgba(41, 229, 179, 0.45);
+        color: #86ffe0;
+        border-radius: 999px;
+        padding: 0.25rem 0.8rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0.55rem 0;
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        line-height: 1.25;
+      }
+
+      h1 span {
+        color: var(--secondary);
+      }
+
+      .subtitle {
+        max-width: 720px;
+        color: #d9e3ff;
+        margin-bottom: 1.1rem;
+      }
+
+      .cta {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: linear-gradient(135deg, var(--primary), #99adff);
+        color: white;
+        border-radius: 12px;
+        padding: 0.65rem 1.1rem;
+        font-weight: 700;
+        box-shadow: 0 10px 28px rgba(111, 143, 255, 0.35);
+      }
+
+      .main {
+        margin-top: -1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid rgba(152, 174, 236, 0.18);
+        border-radius: 16px;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .tips {
+        padding: 1rem 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .tips h2 {
+        margin: 0 0 0.45rem;
+        font-size: 1.2rem;
+      }
+
+      .tips ul {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .stat {
+        padding: 0.85rem 1rem;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.6rem;
+        margin-top: 0.15rem;
+      }
+
+      .stat p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .days-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 1rem;
+      }
+
+      .day-card {
+        overflow: hidden;
+      }
+
+      .day-cover {
+        width: 100%;
+        height: 165px;
+        object-fit: cover;
+      }
+
+      .day-body {
+        padding: 0.85rem 0.95rem 1rem;
+      }
+
+      .day-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .day-header h3 {
+        margin: 0;
+        font-size: 1.04rem;
+      }
+
+      .progress-pill {
+        font-size: 0.82rem;
+        color: #d8e3ff;
+        background: rgba(111, 143, 255, 0.2);
+        border: 1px solid rgba(111, 143, 255, 0.42);
+        border-radius: 999px;
+        padding: 0.1rem 0.5rem;
+      }
+
+      .progress-track {
+        height: 7px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 0.55rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--secondary), #77f6d5);
+        transition: width 0.25s ease;
+      }
+
+      .workouts {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.36rem;
+      }
+
+      .workouts label {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #dce5ff;
+        cursor: pointer;
+      }
+
+      .workouts input {
+        accent-color: var(--secondary);
+      }
+
+      .group-title {
+        color: #8cb2ff;
+        font-weight: 800;
+      }
+
+      .done {
+        text-decoration: line-through;
+        color: #8da0cc !important;
+      }
+
+      .actions {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 11px;
+        padding: 0.58rem 0.9rem;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      #resetBtn {
+        background: rgba(255, 111, 138, 0.14);
+        border: 1px solid rgba(255, 111, 138, 0.38);
+        color: #ffd7df;
+      }
+
+      #finishBtn {
+        background: linear-gradient(135deg, var(--secondary), #79f7d8);
+        color: #03241c;
+      }
+
+      footer {
+        text-align: center;
+        color: #9eafd9;
+        padding: 1rem 0 1.2rem;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          min-height: 48vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-content">
+        <p class="badge">برنامج تدريبي أسبوعي</p>
+        <h1>خطة تمرين <span>هاني</span></h1>
+        <a href="#plan" class="cta">ابدأ الآن</a>
+      </div>
+    </header>
+
+    <main id="plan" class="container main">
+      <section class="panel tips">
+        <h2>تعليمات الكابتن</h2>
+        <ul>
+          <li>البطن يوم بعد يوم بأوزان.</li>
+          <li>الكارديو يوميًا 30 دقيقة بعد التمرين.</li>
+          <li>اعمل إطالات بعد التمرين لكل عضلة شكلين.</li>
+          <li>سخّن كويس قبل التمرين.</li>
+          <li>اشرب 1.5 لتر ماء قبل التمرين بساعة.</li>
+          <li>قبل التمرين بنصف ساعة: قهوة + 3 تمرات.</li>
+        </ul>
+      </section>
+
+      <section class="stats-row">
+        <article class="panel stat">
+          <p>إجمالي التمارين</p>
+          <strong id="allCount">0</strong>
+        </article>
+        <article class="panel stat">
+          <p>تم إنجازه</p>
+          <strong id="doneCount">0</strong>
+        </article>
+        <article class="panel stat">
+          <p>النسبة الكلية</p>
+          <strong id="totalPercent">0%</strong>
+        </article>
+      </section>
+
+      <section class="days-grid">
+        <article class="panel day-card" data-day="sat">
+          <img
+            class="day-cover"
+            src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=1200&q=80"
+            alt="صدر وتراي"
+          />
+          <div class="day-body">
+            <div class="day-header">
+              <h3>السبت - صدر وتراي</h3>
+              <span class="progress-pill">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <ul class="workouts">
+              <li><label><input type="checkbox" data-id="sat-1" /> بنج تراي</label></li>
+              <li><label><input type="checkbox" data-id="sat-2" /> دامبل عالي 3</label></li>
+              <li><label><input type="checkbox" data-id="sat-3" /> جهاز فلات 3</label></li>
+              <li><label><input type="checkbox" data-id="sat-4" /> جهاز عالي 3</label></li>
+              <li><label><input type="checkbox" data-id="sat-5" /> كيبل كروس 3</label></li>
+              <li class="group-title">تراي</li>
+              <li><label><input type="checkbox" data-id="sat-6" /> فرنساوي كيبل 3</label></li>
+              <li><label><input type="checkbox" data-id="sat-7" /> تراي فردي كوعك قدامك 3</label></li>
+              <li><label><input type="checkbox" data-id="sat-8" /> تراي حبل 3</label></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel day-card" data-day="sun">
+          <img
+            class="day-cover"
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80"
+            alt="ظهر ودراع"
+          />
+          <div class="day-body">
+            <div class="day-header">
+              <h3>الأحد - ظهر ودراع</h3>
+              <span class="progress-pill">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <ul class="workouts">
+              <li><label><input type="checkbox" data-id="sun-1" /> تجديف بار أو دامبل على الدكة 3</label></li>
+              <li><label><input type="checkbox" data-id="sun-2" /> سحب عالي واسع 3</label></li>
+              <li><label><input type="checkbox" data-id="sun-3" /> سحب أرضي ضيق 3</label></li>
+              <li><label><input type="checkbox" data-id="sun-4" /> جهاز محنص 3</label></li>
+              <li class="group-title">دراع</li>
+              <li><label><input type="checkbox" data-id="sun-5" /> جهاز دراع 3</label></li>
+              <li><label><input type="checkbox" data-id="sun-6" /> دامبل تبادل جالس كوعك وراك 3</label></li>
+              <li><label><input type="checkbox" data-id="sun-7" /> دامبل هامر 2</label></li>
+              <li><label><input type="checkbox" data-id="sun-8" /> ساعد وريست 2</label></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel day-card" data-day="mon">
+          <img
+            class="day-cover"
+            src="https://images.unsplash.com/photo-1434682881908-b43d0467b798?auto=format&fit=crop&w=1200&q=80"
+            alt="كتف وترابيس"
+          />
+          <div class="day-body">
+            <div class="day-header">
+              <h3>الاثنين - كتف وترابيس + بطن</h3>
+              <span class="progress-pill">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <ul class="workouts">
+              <li><label><input type="checkbox" data-id="mon-1" /> تجميع جانبي جهاز 3</label></li>
+              <li><label><input type="checkbox" data-id="mon-2" /> رفرفة جانبي دامبل 3</label></li>
+              <li><label><input type="checkbox" data-id="mon-3" /> رفرفة أمامي كيبل 3</label></li>
+              <li><label><input type="checkbox" data-id="mon-4" /> فراشة خلفي</label></li>
+              <li><label><input type="checkbox" data-id="mon-5" /> فردي على الكيبل خلفي</label></li>
+              <li><label><input type="checkbox" data-id="mon-6" /> ترابيس بار</label></li>
+              <li><label><input type="checkbox" data-id="mon-7" /> ترابيس دامبل</label></li>
+              <li><label><input type="checkbox" data-id="mon-8" /> بطن</label></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel day-card" data-day="wed">
+          <img
+            class="day-cover"
+            src="https://images.unsplash.com/photo-1577221084712-45b0445d2b00?auto=format&fit=crop&w=1200&q=80"
+            alt="رجل وسمانة"
+          />
+          <div class="day-body">
+            <div class="day-header">
+              <h3>الأربعاء - رجل وسمانة</h3>
+              <span class="progress-pill">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <ul class="workouts">
+              <li><label><input type="checkbox" data-id="wed-1" /> اسكوات</label></li>
+              <li><label><input type="checkbox" data-id="wed-2" /> طعن</label></li>
+              <li><label><input type="checkbox" data-id="wed-3" /> دفع جهاز</label></li>
+              <li><label><input type="checkbox" data-id="wed-4" /> خلفي جهاز</label></li>
+              <li><label><input type="checkbox" data-id="wed-5" /> أمامي جهاز</label></li>
+              <li><label><input type="checkbox" data-id="wed-6" /> سمانة على السميث</label></li>
+              <li><label><input type="checkbox" data-id="wed-7" /> سمانة جالس</label></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel day-card" data-day="thu">
+          <img
+            class="day-cover"
+            src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80"
+            alt="الجزء العلوي"
+          />
+          <div class="day-body">
+            <div class="day-header">
+              <h3>الخميس - الجزء العلوي</h3>
+              <span class="progress-pill">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <ul class="workouts">
+              <li><label><input type="checkbox" data-id="thu-1" /> فراشة 3</label></li>
+              <li><label><input type="checkbox" data-id="thu-2" /> تي بار 3</label></li>
+              <li><label><input type="checkbox" data-id="thu-3" /> رفرفة جانبي</label></li>
+              <li><label><input type="checkbox" data-id="thu-4" /> تراي مسطرة</label></li>
+              <li><label><input type="checkbox" data-id="thu-5" /> بار واسع دراع</label></li>
+              <li><label><input type="checkbox" data-id="thu-6" /> تكوير جهاز</label></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="actions">
+        <button id="finishBtn" type="button">تمرين اليوم خلص ✅</button>
+        <button id="resetBtn" type="button">إعادة ضبط كل العلامات</button>
+      </section>
+    </main>
+
+    <footer>
+      صُممت لخطة تمرينك في ملف واحد فقط — جاهز للرفع على GitHub Pages.
+    </footer>
+
+    <script>
+      const STORAGE_KEY = "hany-workout-progress-v1";
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      const dayCards = Array.from(document.querySelectorAll(".day-card"));
+      const allCount = document.getElementById("allCount");
+      const doneCount = document.getElementById("doneCount");
+      const totalPercent = document.getElementById("totalPercent");
+      const resetBtn = document.getElementById("resetBtn");
+      const finishBtn = document.getElementById("finishBtn");
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function updateLabelStyle(checkbox) {
+        const label = checkbox.closest("label");
+        if (label) {
+          label.classList.toggle("done", checkbox.checked);
+        }
+      }
+
+      function updateDayProgress(card) {
+        const boxes = Array.from(card.querySelectorAll('input[type="checkbox"]'));
+        const checked = boxes.filter((b) => b.checked).length;
+        const percent = boxes.length ? Math.round((checked / boxes.length) * 100) : 0;
+        card.querySelector(".progress-pill").textContent = percent + "%";
+        card.querySelector(".progress-fill").style.width = percent + "%";
+      }
+
+      function updateGlobalStats() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter((c) => c.checked).length;
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        allCount.textContent = String(total);
+        doneCount.textContent = String(done);
+        totalPercent.textContent = percent + "%";
+      }
+
+      function applyState() {
+        const saved = loadState();
+        checkboxes.forEach((checkbox) => {
+          checkbox.checked = Boolean(saved[checkbox.dataset.id]);
+          updateLabelStyle(checkbox);
+        });
+        dayCards.forEach(updateDayProgress);
+        updateGlobalStats();
+      }
+
+      function persistAll() {
+        const next = {};
+        checkboxes.forEach((checkbox) => {
+          next[checkbox.dataset.id] = checkbox.checked;
+        });
+        saveState(next);
+      }
+
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          updateLabelStyle(checkbox);
+          persistAll();
+          const dayCard = checkbox.closest(".day-card");
+          if (dayCard) updateDayProgress(dayCard);
+          updateGlobalStats();
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        checkboxes.forEach((checkbox) => {
+          checkbox.checked = false;
+          updateLabelStyle(checkbox);
+        });
+        persistAll();
+        dayCards.forEach(updateDayProgress);
+        updateGlobalStats();
+      });
+
+      finishBtn.addEventListener("click", () => {
+        const percent = totalPercent.textContent;
+        alert("ممتاز! إنجازك الحالي: " + percent + " 💪");
+      });
+
+      applyState();
+    </script>
+  </body>
+</html>
